@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>여행 경비·출국 시트 (빈 양식)</title>
+<style>
+  :root {
+    --bg: #f7f4ef;
+    --surface: #ffffff;
+    --surface-sub: #f1ede6;
+    --ink: #1e242b;
+    --ink-muted: #66707d;
+    --line: #e4ded4;
+    --accent: #e8631a;
+    --accent-soft: #fff1e8;
+    --accent-ink: #b94609;
+    --ok: #197a4b;
+    --ok-soft: #e9f7ef;
+    --danger: #c93b3b;
+    --shadow: 0 2px 10px rgba(30, 36, 43, 0.05);
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141619;
+      --surface: #1d2025;
+      --surface-sub: #262a31;
+      --ink: #f1f3f5;
+      --ink-muted: #9aa3af;
+      --line: #2e333b;
+      --accent: #ff7e38;
+      --accent-soft: #312017;
+      --accent-ink: #ffb085;
+      --ok: #46c385;
+      --ok-soft: #172b21;
+      --danger: #f06565;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+  }
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  /* Header */
+  .hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .hero-sub {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .rate-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    box-shadow: var(--shadow);
+  }
+  .rate-pill input {
+    width: 46px;
+    border: none;
+    border-bottom: 1px dashed var(--accent);
+    background: transparent;
+    color: var(--ink);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: right;
+    padding: 0 2px;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: var(--surface-sub);
+    padding: 4px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.15s ease;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+
+  /* Summary Grid */
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .summary-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed var(--line);
+    flex-wrap: wrap;
+  }
+  .total-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+  .total-krw {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-top: 2px;
+  }
+  .total-jpy {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+  .per-person-box {
+    text-align: right;
+    background: var(--accent-soft);
+    padding: 10px 12px;
+    border-radius: 12px;
+    min-width: 132px;
+  }
+  .per-person-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent-ink);
+  }
+  .per-person-val {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--accent-ink);
+    margin-top: 3px;
+  }
+
+  .cat-bars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .cat-chip {
+    background: var(--surface-sub);
+    border-radius: 10px;
+    padding: 9px 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    white-space: nowrap;
+  }
+  .cat-chip.full {
+    grid-column: 1 / -1;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+  }
+  .cat-chip.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .cat-chip strong {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 12.5px;
+  }
+
+  /* Add form */
+  .add-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .add-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0 0 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 680px) {
+    .form-grid {
+      grid-template-columns: 1.2fr 1.6fr 0.9fr 1fr auto;
+    }
+  }
+  .field {
+    width: 100%;
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+  }
+  .btn-add {
+    grid-column: 1 / -1;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  @media (min-width: 680px) {
+    .btn-add { grid-column: auto; }
+  }
+
+  /* Ledger list */
+  .ledger-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 12px 2px 8px;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .date-group {
+    margin-bottom: 14px;
+  }
+  .date-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 4px;
+    margin-bottom: 6px;
+    border-bottom: 1.5px solid var(--line);
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .date-header span.sub {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 12.5px;
+    color: var(--accent-ink);
+  }
+  .receipt-place {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+  .receipt-items {
+    margin-top: 5px;
+    padding: 6px 8px;
+    background: var(--surface-sub);
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--ink);
+    white-space: pre-line;
+  }
+  .receipt-photo-wrap {
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .receipt-thumb {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .export-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .btn-export {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .filter-reset {
+    border: none;
+    background: none;
+    color: var(--accent-ink);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 2px 6px;
+  }
+  .item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .item-row {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+  .item-left {
+    min-width: 0;
+    flex: 1;
+  }
+  .item-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 3px;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--surface-sub);
+    color: var(--ink-muted);
+  }
+  .tag.fixed {
+    background: var(--ok-soft);
+    color: var(--ok);
+  }
+  .item-title {
+    font-size: 14px;
+    font-weight: 700;
+    word-break: keep-all;
+  }
+  .item-note {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+  .item-right {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .item-amt {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .item-sub-amt {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+  .item-actions {
+    margin-top: 6px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .mini-btn {
+    border: 1px solid var(--line);
+    background: var(--surface-sub);
+    color: var(--ink-muted);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .mini-btn.del { color: var(--danger); }
+
+  /* Edit inline modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 18px;
+    width: 100%;
+    max-width: 360px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+  }
+  .modal-card h3 { margin: 0 0 12px; font-size: 16px; }
+  .modal-card .field { margin-bottom: 8px; }
+  .modal-btns {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .modal-btns button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--surface-sub);
+    color: var(--ink);
+  }
+  .modal-btns button.primary {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+  }
+
+  /* Guide / Links Section */
+  .guide-section, .pack-section, .budget-section { display: none; }
+  .guide-section.active, .pack-section.active, .budget-section.active { display: block; }
+
+  .pack-progress-bar {
+    height: 8px;
+    background: var(--surface-sub);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .pack-progress-fill {
+    height: 100%;
+    background: var(--ok);
+    border-radius: 999px;
+    transition: width 0.2s ease;
+  }
+  .pack-row {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 11px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+  .pack-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+  }
+  .pack-left input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    margin-top: 2px;
+    accent-color: var(--ok);
+    flex-shrink: 0;
+  }
+  .pack-row.done .pack-name {
+    text-decoration: line-through;
+    color: var(--ink-muted);
+  }
+  .pack-name {
+    font-size: 14px;
+    font-weight: 700;
+    word-break: keep-all;
+  }
+
+  .guide-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .guide-card h2 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .guide-card p {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .step-list {
+    margin: 0 0 12px;
+    padding-left: 18px;
+    font-size: 13px;
+  }
+  .step-list li { margin-bottom: 5px; }
+  .warn-box {
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 13px;
+    border-radius: 10px;
+  }
+  .ext-link.sub {
+    background: var(--surface-sub);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    border-top: 1px dashed var(--line);
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .check-row input { width: 17px; height: 17px; accent-color: var(--accent); }
+  .check-row.done span { text-decoration: line-through; color: var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <span class="hero-badge">여행 기간 · 인원은 자유롭게 고쳐 쓰세요</span>
+      <h1>🧳 여행 경비·출국 시트</h1>
+      <p class="hero-sub">항공·숙소는 2인 공동(÷2), 식비·교통·쇼핑은 내 지출로 자동 계산</p>
+    </div>
+    <label class="rate-pill">
+      <span>100엔 =</span>
+      <input id="rate-input" type="number" step="10" min="500" max="1500" value="950">
+      <span>원</span>
+    </label>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="budget" onclick="switchTab('budget')">💰 경비 정리</button>
+    <button class="tab-btn" data-tab="pack" onclick="switchTab('pack')">🧳 준비물 체크</button>
+    <button class="tab-btn" data-tab="guide" onclick="switchTab('guide')">🛂 비짓재팬·면세</button>
+  </nav>
+
+  <!-- BUDGET TAB -->
+  <section id="tab-budget" class="budget-section active">
+    <div class="summary-card">
+      <div class="summary-top">
+        <div>
+          <div class="total-label">내 총 경비 (1인 기준 · 항공·숙소 ÷2 + 개인 지출)</div>
+          <div class="total-krw" id="total-krw">0원</div>
+          <div class="total-jpy" id="total-breakdown">항공·숙소(1인) 0원 + 개인 지출 0원</div>
+        </div>
+      </div>
+      <div class="cat-bars" id="cat-bars"></div>
+    </div>
+
+    <div class="add-box">
+      <div class="add-title">
+        <span>➕ 내 지출 / 예산 추가</span>
+      </div>
+      <div class="form-grid">
+        <select id="add-cat" class="field">
+          <option value="식비 · 카페">🍜 식비 · 카페</option>
+          <option value="교통">🚌 교통</option>
+          <option value="쇼핑">🛍️ 쇼핑</option>
+          <option value="항공 · 숙소">✈️ 항공 · 숙소</option>
+          <option value="입장 · 기타">🎟️ 입장 · 기타</option>
+        </select>
+        <input id="add-name" class="field" type="text" placeholder="제목 (예: 카페, 돈키호테)">
+        <input id="add-date" class="field" type="date">
+        <input id="add-time" class="field" type="time" value="15:00">
+        <input id="add-place" class="field" type="text" placeholder="장소/가게 (예: 오카이도)">
+        <select id="add-curr" class="field">
+          <option value="JPY">JPY (엔)</option>
+          <option value="KRW">KRW (원)</option>
+        </select>
+        <input id="add-amt" class="field" type="number" min="0" inputmode="numeric" placeholder="총 금액">
+        <select id="add-split" class="field">
+          <option value="1">1인 (내 돈)</option>
+          <option value="2">2인 공동 (÷2)</option>
+        </select>
+        <input id="add-note" class="field" type="text" style="grid-column:1/-1;" placeholder="상세 품목 (예: 아메리카노 450엔, 케이크 550엔)">
+        <button type="button" class="btn-add" onclick="addCustomItem()">추가</button>
+      </div>
+    </div>
+
+    <div class="ledger-head">
+      <span id="list-count">내역 0건</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button type="button" id="filter-reset" class="filter-reset" style="display:none" onclick="setFilter('전체')">전체 보기</button>
+        <button type="button" class="btn-export" onclick="exportPrintableHtml()">🖨️ 프린트·기록 내보내기</button>
+      </div>
+    </div>
+    <input id="photo-picker" type="file" accept="image/*" style="display:none" onchange="handlePhotoPicked(event)">
+    <div class="item-list" id="item-list"></div>
+  </section>
+
+  <!-- PACKING TAB -->
+  <section id="tab-pack" class="pack-section">
+    <div class="summary-card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;">
+        <div class="total-label">준비물 체크 현황</div>
+        <strong id="pack-stat" style="font-size:15px;color:var(--ok);">0 / 0 챙김</strong>
+      </div>
+      <div class="pack-progress-bar">
+        <div class="pack-progress-fill" id="pack-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="add-box">
+      <div class="add-title"><span>➕ 준비물 추가</span></div>
+      <div class="form-grid" style="grid-template-columns:1fr 1.6fr auto;">
+        <select id="pack-cat" class="field">
+          <option value="서류·결제">🪪 서류·결제</option>
+          <option value="전자기기">🔌 전자기기</option>
+          <option value="뷰티·의류">👗 뷰티·의류</option>
+          <option value="기타">🎒 기타</option>
+        </select>
+        <input id="pack-name" class="field" type="text" placeholder="준비물 이름 (예: 선글라스)">
+        <button type="button" class="btn-add" onclick="addPackItem()">추가</button>
+      </div>
+    </div>
+
+    <div class="item-list" id="pack-list"></div>
+  </section>
+
+  <!-- GUIDE / LINKS TAB -->
+  <section id="tab-guide" class="guide-section">
+    <div class="guide-card">
+      <h2>🛂 1. 비짓재팬웹 (Visit Japan Web)</h2>
+      <p>일본 입국심사와 세관신고를 한 번에 등록하는 공식 웹서비스예요. <strong>전용 앱이 없으니</strong> 반드시 아래 공식 웹 주소로 접속하세요. (QR코드 1개로 통합됨)</p>
+      <ul class="step-list">
+        <li><strong>준비물:</strong> 여권, 항공편명, 숙소 주소, 이메일</li>
+        <li><strong>등록 시점:</strong> 출발 전날까지 미리 등록해 두면 공항에서 바로 QR만 찍고 통과할 수 있어요.</li>
+        <li><strong>팁:</strong> 오프라인 모드도 지원되지만, 공항에서 바로 열 수 있게 인터넷 연결 상태를 권장해요.</li>
+      </ul>
+      <div class="link-row">
+        <a class="ext-link" href="https://www.vjw.digital.go.jp/" target="_blank" rel="noopener">Visit Japan Web 바로가기 ↗</a>
+        <a class="ext-link sub" href="https://services.digital.go.jp/ko/visit-japan-web/" target="_blank" rel="noopener">한국어 공식 안내 ↗</a>
+      </div>
+    </div>
+
+    <div class="guide-card">
+      <h2>🧾 2. 일본 면세 제도 안내 (2026.11~ 개편)</h2>
+      <p><strong>2026년 11월 1일</strong>부터 일본 면세가 <strong>공항 출국 시 환급(리펀드) 방식</strong>으로 바뀌었어요.</p>
+      <div class="warn-box">
+        ⚠️ 매장에서 세금 포함 가격으로 먼저 결제하고 → 출국 공항에서 수하물 부치기 전에 세관 단말기(키오스크)에 여권을 스캔해 반출 확인을 받은 뒤 환급받아요. (비짓재팬 온라인 면세 대상이 아닌 공항은 공항 내 세관 단말기를 이용해야 해요)
+      </div>
+      <ul class="step-list">
+        <li><strong>조건:</strong> 같은 매장·같은 날 <strong>세전 5,000엔 이상</strong> 구매 + 여권 원본 지참</li>
+        <li><strong>주의:</strong> 소모품 특수 밀봉 포장은 폐지됐지만, <strong>일본 안에서 뜯어 쓰면 면세 불가</strong>예요. 현지에서 바로 쓸 물건이나 소액 쇼핑은 일반 결제가 훨씬 편해요.</li>
+        <li><strong>한국 입국 면세 한도:</strong> 1인당 미화 800달러 (술 2병·2L·400달러 이하, 담배 200개비, 향수 100ml 별도)</li>
+      </ul>
+      <div class="link-row">
+        <a class="ext-link" href="https://www.customs.go.jp/kaigairyoko/taxrefund.htm" target="_blank" rel="noopener">일본 세관 면세 환급 안내 ↗</a>
+        <a class="ext-link sub" href="https://www.customs.go.kr/" target="_blank" rel="noopener">한국 관세청 바로가기 ↗</a>
+      </div>
+    </div>
+
+    <div class="guide-card">
+      <h2>✅ 출국 전 필수 체크리스트</h2>
+      <p>체크하면 이 시트에 자동 저장돼요.</p>
+      <label class="check-row" id="chk-row-passport"><input type="checkbox" onchange="toggleCheck('passport')"><span>여권 유효기간 확인 (출발일 기준 6개월 이상 권장)</span></label>
+      <label class="check-row" id="chk-row-vjw"><input type="checkbox" onchange="toggleCheck('vjw')"><span>Visit Japan Web 입국·세관 QR 등록 완료</span></label>
+      <label class="check-row" id="chk-row-hotel"><input type="checkbox" onchange="toggleCheck('hotel')"><span>숙소 무료 취소 마감일 전 최종 일정 확인</span></label>
+      <label class="check-row" id="chk-row-roaming"><input type="checkbox" onchange="toggleCheck('roaming')"><span>이심(eSIM) / 유심 / 트래블로그·카드 준비</span></label>
+      <label class="check-row" id="chk-row-insurance"><input type="checkbox" onchange="toggleCheck('insurance')"><span>해외 여행자보험 가입</span></label>
+    </div>
+  </section>
+</div>
+
+<!-- Photo Viewer Modal -->
+<div class="modal-backdrop" id="photo-modal" onclick="this.classList.remove('open')">
+  <img id="photo-modal-img" src="" alt="사진" style="max-width:94vw;max-height:86vh;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.4);">
+</div>
+
+<!-- Edit Modal -->
+<div class="modal-backdrop" id="edit-modal">
+  <div class="modal-card">
+    <h3 id="edit-modal-title">내역 수정</h3>
+    <input id="edit-name" class="field" type="text" placeholder="항목명">
+    <div id="edit-meta-row" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+      <input id="edit-date" class="field" type="date">
+      <input id="edit-time" class="field" type="time">
+    </div>
+    <input id="edit-place" class="field" type="text" placeholder="장소/가게 (선택)">
+    <select id="edit-curr" class="field">
+      <option value="KRW">KRW (원)</option>
+      <option value="JPY">JPY (엔)</option>
+    </select>
+    <input id="edit-amt" class="field" type="number" min="0" inputmode="numeric" placeholder="금액">
+    <select id="edit-split" class="field">
+      <option value="1">1인 (내 돈)</option>
+      <option value="2">2인 공동 (÷2)</option>
+    </select>
+    <input id="edit-note" class="field" type="text" placeholder="상세 품목 / 메모 (선택)">
+    <div class="modal-btns">
+      <button type="button" onclick="closeEdit()">취소</button>
+      <button type="button" class="primary" onclick="saveEdit()">저장</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CATEGORIES = [
+  { key: "항공 · 숙소", icon: "✈️" },
+  { key: "식비 · 카페", icon: "🍜" },
+  { key: "교통", icon: "🚌" },
+  { key: "쇼핑", icon: "🛍️" },
+  { key: "입장 · 기타", icon: "🎟️" }
+];
+
+const DEFAULT_ITEMS = [];
+
+let activeFilter = "전체";
+let editingId = null;
+let editingType = "exp"; // "exp" | "pack"
+let photoTargetId = null;
+
+function openPhotoPicker(id) {
+  photoTargetId = id;
+  const picker = document.getElementById("photo-picker");
+  picker.value = "";
+  picker.click();
+}
+
+function handlePhotoPicked(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file || !photoTargetId) return;
+  const targetId = photoTargetId;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const img = new Image();
+    img.onload = function() {
+      const maxDim = 640;
+      let w = img.width, h = img.height;
+      if (w > maxDim || h > maxDim) {
+        if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+        else { w = Math.round(w * maxDim / h); h = maxDim; }
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, w, h);
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+      try {
+        localStorage.setItem("exp_photo_" + targetId, dataUrl);
+      } catch (err) {
+        // Storage full fallback: try smaller size
+        const small = canvas.toDataURL("image/jpeg", 0.45);
+        localStorage.setItem("exp_photo_" + targetId, small);
+      }
+      render();
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function removePhoto(id) {
+  localStorage.removeItem("exp_photo_" + id);
+  render();
+}
+
+function viewPhoto(src) {
+  document.getElementById("photo-modal-img").src = src;
+  document.getElementById("photo-modal").classList.add("open");
+}
+
+function exportPrintableHtml() {
+  const rate = getRate();
+  const items = getAllItems();
+  let myTotal = 0;
+  const groups = {};
+  items.forEach(it => {
+    myTotal += myShareKrw(it, rate);
+    const dKey = it.date || (it.fixed ? "사전 예약" : "기타");
+    if (!groups[dKey]) groups[dKey] = [];
+    groups[dKey].push(it);
+  });
+  const sortedDates = Object.keys(groups).sort((a, b) => {
+    if (a === "사전 예약") return -1;
+    if (b === "사전 예약") return 1;
+    if (a === "기타") return 1;
+    if (b === "기타") return -1;
+    return a.localeCompare(b);
+  });
+
+  const sections = sortedDates.map(dKey => {
+    const list = groups[dKey].slice().sort((a, b) => (a.time || "").localeCompare(b.time || ""));
+    const sum = list.reduce((acc, it) => acc + myShareKrw(it, rate), 0);
+    const rows = list.map(it => {
+      const mine = myShareKrw(it, rate);
+      const photo = localStorage.getItem("exp_photo_" + it.id);
+      const timePlace = [it.time || "", it.place || ""].filter(Boolean).join(" · ");
+      const amtStr = it.curr === "JPY" ? `¥${Number(it.amt).toLocaleString()} (약 ${mine.toLocaleString()}원)` : `${mine.toLocaleString()}원`;
+      return `<div class="card">
+        <div class="row">
+          <div>
+            <div class="meta">${escapeHtml(it.category)}${isSharedItem(it) ? " · 2인(÷2)" : ""} ${timePlace ? " · " + escapeHtml(timePlace) : ""}</div>
+            <div class="title">${escapeHtml(it.name)}</div>
+            ${it.note ? `<div class="note">${escapeHtml(it.note)}</div>` : ""}
+          </div>
+          <div class="amt">${amtStr}</div>
+        </div>
+        ${photo ? `<img src="${photo}" class="photo">` : ""}
+      </div>`;
+    }).join("");
+    return `<h2>${escapeHtml(dKey)} <small>(내 몫 ${sum.toLocaleString()}원)</small></h2>${rows}`;
+  }).join("");
+
+  const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>여행 경비·추억 기록</title>
+  <style>body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#1e242b;line-height:1.5;}
+  h1{font-size:22px;margin-bottom:4px;} .sub{color:#66707d;font-size:13px;margin-bottom:16px;}
+  .total{background:#fff1e8;padding:12px 16px;border-radius:12px;font-weight:800;font-size:18px;color:#b94609;margin-bottom:20px;}
+  h2{font-size:16px;border-bottom:2px solid #e4ded4;padding-bottom:4px;margin-top:22px;}
+  .card{border:1px solid #e4ded4;border-radius:10px;padding:10px 12px;margin:8px 0;page-break-inside:avoid;}
+  .row{display:flex;justify-content:space-between;gap:12px;}
+  .meta{font-size:11px;color:#66707d;} .title{font-weight:700;font-size:14px;margin-top:2px;}
+  .note{font-size:12px;color:#444;margin-top:4px;white-space:pre-line;} .amt{font-weight:800;white-space:nowrap;}
+  .photo{max-width:220px;max-height:220px;border-radius:8px;margin-top:8px;display:block;}
+  @media print{body{margin:0;padding:12px;}}</style></head>
+  <body><h1>🧳 여행 경비·추억 기록</h1>
+  <div class="sub">브라우저에서 인쇄(Ctrl+P / 공유→프린트)로 PDF 저장 가능</div>
+  <div class="total">내 총 경비 (1인 기준): ${myTotal.toLocaleString()}원</div>
+  ${sections}</body></html>`;
+
+  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "matsuyama-trip-log.html";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+const DEFAULT_PACK_ITEMS = [
+  { id: "p_passport", category: "서류·결제", name: "여권", note: "유효기간 6개월 이상 권장" },
+  { id: "p_card_cash", category: "서류·결제", name: "트래블로그·신용카드 · 엔화 현금", note: "동전지갑도 챙기면 편해요" },
+  { id: "p_iccard", category: "서류·결제", name: "교통카드 (있으면)", note: "현지 교통카드·IC카드 충전해서 챙기기" },
+  { id: "p_esim", category: "전자기기", name: "eSIM / 유심 · 로밍 확인", note: "비짓재팬 QR 열 때 필요" },
+  { id: "p_adapter", category: "전자기기", name: "돼지코 어댑터 (일본 110V 2구)", note: "11자 모양 (A타입)" },
+  { id: "p_powerbank", category: "전자기기", name: "보조배터리 · 폰 충전기", note: "보조배터리는 반드시 기내 수하물!" },
+  { id: "p_straightener", category: "뷰티·의류", name: "고데기·드라이기 (필요하면)", note: "전압(100~240V 프리볼트) 확인 필수!" },
+  { id: "p_clothes", category: "뷰티·의류", name: "여행지 날씨에 맞는 옷 · 속옷 · 편한 신발", note: "출발 전 날씨 확인해서 채우기" },
+  { id: "p_cosmetics", category: "뷰티·의류", name: "세면도구 · 기초화장품 · 빗", note: "액체류 100ml 초과는 위탁 수하물" },
+  { id: "p_meds", category: "기타", name: "개인 상비약 (소화제·진통제·밴드)", note: "" },
+  { id: "p_ecobag", category: "기타", name: "접이식 장바구니 · 보조백", note: "돈키호테·드럭스토어 쇼핑용" }
+];
+
+function getRate() {
+  const v = parseFloat(localStorage.getItem("exp_rate"));
+  return Number.isFinite(v) && v > 0 ? v : 950;
+}
+
+function getPeople() {
+  const v = parseInt(localStorage.getItem("exp_people"), 10);
+  return Number.isFinite(v) && v >= 1 ? v : 2;
+}
+
+function changePeople(delta) {
+  const next = Math.max(1, Math.min(10, getPeople() + delta));
+  localStorage.setItem("exp_people", String(next));
+  render();
+}
+
+function getAllItems() {
+  const items = [];
+  for (const def of DEFAULT_ITEMS) {
+    if (localStorage.getItem("exp_del_" + def.id) === "1") continue;
+    const saved = localStorage.getItem("exp_item_" + def.id);
+    if (saved) {
+      try { items.push(JSON.parse(saved)); continue; } catch (e) {}
+    }
+    items.push({ ...def });
+  }
+  const customKeys = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith("exp_custom_")) customKeys.push(k);
+  }
+  customKeys.sort();
+  for (const k of customKeys) {
+    try {
+      const obj = JSON.parse(localStorage.getItem(k));
+      if (obj && obj.id) items.push(obj);
+    } catch (e) {}
+  }
+  return items;
+}
+
+function toKrw(item, rate100) {
+  const val = Number(item.amt) || 0;
+  if (item.curr === "JPY") return Math.round(val * (rate100 / 100));
+  return Math.round(val);
+}
+
+function isSharedItem(item) {
+  if (item.split === 2) return true;
+  if (item.split === 1) return false;
+  return item.id === "flight" || item.id === "hotel" || item.category === "항공 · 숙소";
+}
+
+function myShareKrw(item, rate100) {
+  const krw = toKrw(item, rate100);
+  return isSharedItem(item) ? Math.round(krw / 2) : krw;
+}
+
+function setFilter(cat) {
+  activeFilter = activeFilter === cat ? "전체" : cat;
+  render();
+}
+
+function addCustomItem() {
+  const cat = document.getElementById("add-cat").value;
+  const name = document.getElementById("add-name").value.trim();
+  const date = document.getElementById("add-date").value || "기타";
+  const time = document.getElementById("add-time").value || "";
+  const place = document.getElementById("add-place").value.trim();
+  const curr = document.getElementById("add-curr").value;
+  const amt = parseFloat(document.getElementById("add-amt").value);
+  const split = parseInt(document.getElementById("add-split").value, 10) === 2 ? 2 : 1;
+  const note = document.getElementById("add-note").value.trim();
+  if (!name || !Number.isFinite(amt) || amt < 0) return;
+
+  const id = "custom_" + Date.now();
+  const obj = { id, category: cat, name, date, time, place, curr, amt, split, note, fixed: false };
+  localStorage.setItem("exp_" + id, JSON.stringify(obj));
+
+  document.getElementById("add-name").value = "";
+  document.getElementById("add-place").value = "";
+  document.getElementById("add-amt").value = "";
+  document.getElementById("add-note").value = "";
+  render();
+}
+
+function deleteItem(id) {
+  if (DEFAULT_ITEMS.some(d => d.id === id)) {
+    localStorage.setItem("exp_del_" + id, "1");
+  } else {
+    localStorage.removeItem("exp_" + id);
+  }
+  render();
+}
+
+function openEdit(id) {
+  const items = getAllItems();
+  const item = items.find(x => x.id === id);
+  if (!item) return;
+  editingId = id;
+  editingType = "exp";
+  document.getElementById("edit-modal-title").textContent = "경비 내역 수정";
+  document.getElementById("edit-meta-row").style.display = "grid";
+  document.getElementById("edit-place").style.display = "block";
+  document.getElementById("edit-curr").style.display = "block";
+  document.getElementById("edit-amt").style.display = "block";
+  document.getElementById("edit-split").style.display = "block";
+  document.getElementById("edit-name").value = item.name;
+  document.getElementById("edit-date").value = (item.date && /^\d{4}-\d{2}-\d{2}$/.test(item.date)) ? item.date : "";
+  document.getElementById("edit-time").value = item.time || "";
+  document.getElementById("edit-place").value = item.place || "";
+  document.getElementById("edit-curr").value = item.curr;
+  document.getElementById("edit-amt").value = item.amt;
+  document.getElementById("edit-split").value = isSharedItem(item) ? "2" : "1";
+  document.getElementById("edit-note").value = item.note || "";
+  document.getElementById("edit-modal").classList.add("open");
+}
+
+function openPackEdit(id) {
+  const items = getPackItems();
+  const item = items.find(x => x.id === id);
+  if (!item) return;
+  editingId = id;
+  editingType = "pack";
+  document.getElementById("edit-modal-title").textContent = "준비물 수정";
+  document.getElementById("edit-meta-row").style.display = "none";
+  document.getElementById("edit-place").style.display = "none";
+  document.getElementById("edit-curr").style.display = "none";
+  document.getElementById("edit-amt").style.display = "none";
+  document.getElementById("edit-split").style.display = "none";
+  document.getElementById("edit-name").value = item.name;
+  document.getElementById("edit-note").value = item.note || "";
+  document.getElementById("edit-modal").classList.add("open");
+}
+
+function closeEdit() {
+  editingId = null;
+  document.getElementById("edit-modal").classList.remove("open");
+}
+
+function saveEdit() {
+  if (!editingId) return;
+  if (editingType === "pack") {
+    const items = getPackItems();
+    const orig = items.find(x => x.id === editingId);
+    if (!orig) return;
+    const name = document.getElementById("edit-name").value.trim() || orig.name;
+    const note = document.getElementById("edit-note").value.trim();
+    const updated = { ...orig, name, note };
+    const key = DEFAULT_PACK_ITEMS.some(d => d.id === editingId) ? "pack_item_" + editingId : "pack_" + editingId;
+    localStorage.setItem(key, JSON.stringify(updated));
+    closeEdit();
+    renderPack();
+    return;
+  }
+  const items = getAllItems();
+  const orig = items.find(x => x.id === editingId);
+  if (!orig) return;
+  const name = document.getElementById("edit-name").value.trim() || orig.name;
+  const dateVal = document.getElementById("edit-date").value;
+  const date = dateVal || orig.date || (orig.fixed ? "사전 예약" : "기타");
+  const time = document.getElementById("edit-time").value || "";
+  const place = document.getElementById("edit-place").value.trim();
+  const curr = document.getElementById("edit-curr").value;
+  const amt = parseFloat(document.getElementById("edit-amt").value);
+  const split = parseInt(document.getElementById("edit-split").value, 10) === 2 ? 2 : 1;
+  const note = document.getElementById("edit-note").value.trim();
+  if (!Number.isFinite(amt) || amt < 0) return;
+
+  const updated = { ...orig, name, date, time, place, curr, amt, split, note };
+  const key = DEFAULT_ITEMS.some(d => d.id === editingId) ? "exp_item_" + editingId : "exp_" + editingId;
+  localStorage.setItem(key, JSON.stringify(updated));
+  closeEdit();
+  render();
+}
+
+function switchTab(tab) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.getElementById("tab-budget").classList.toggle("active", tab === "budget");
+  document.getElementById("tab-pack").classList.toggle("active", tab === "pack");
+  document.getElementById("tab-guide").classList.toggle("active", tab === "guide");
+}
+
+function getPackItems() {
+  const items = [];
+  for (const def of DEFAULT_PACK_ITEMS) {
+    if (localStorage.getItem("pack_del_" + def.id) === "1") continue;
+    const saved = localStorage.getItem("pack_item_" + def.id);
+    if (saved) {
+      try { items.push(JSON.parse(saved)); continue; } catch (e) {}
+    }
+    items.push({ ...def });
+  }
+  const customKeys = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith("pack_custom_")) customKeys.push(k);
+  }
+  customKeys.sort();
+  for (const k of customKeys) {
+    try {
+      const obj = JSON.parse(localStorage.getItem(k));
+      if (obj && obj.id) items.push(obj);
+    } catch (e) {}
+  }
+  return items;
+}
+
+function addPackItem() {
+  const cat = document.getElementById("pack-cat").value;
+  const name = document.getElementById("pack-name").value.trim();
+  if (!name) return;
+  const id = "custom_" + Date.now();
+  localStorage.setItem("pack_" + id, JSON.stringify({ id, category: cat, name, note: "" }));
+  document.getElementById("pack-name").value = "";
+  renderPack();
+}
+
+function togglePack(id) {
+  const next = localStorage.getItem("pack_chk_" + id) === "1" ? "0" : "1";
+  localStorage.setItem("pack_chk_" + id, next);
+  renderPack();
+}
+
+function deletePackItem(id) {
+  if (DEFAULT_PACK_ITEMS.some(d => d.id === id)) {
+    localStorage.setItem("pack_del_" + id, "1");
+  } else {
+    localStorage.removeItem("pack_" + id);
+  }
+  renderPack();
+}
+
+function renderPack() {
+  const items = getPackItems();
+  const doneCount = items.filter(it => localStorage.getItem("pack_chk_" + it.id) === "1").length;
+  const total = items.length;
+  document.getElementById("pack-stat").textContent = `${doneCount} / ${total} 챙김`;
+  document.getElementById("pack-progress-fill").style.width = total > 0 ? `${Math.round((doneCount / total) * 100)}%` : "0%";
+
+  const listEl = document.getElementById("pack-list");
+  if (total === 0) {
+    listEl.innerHTML = `<div class="item-row" style="justify-content:center;color:var(--ink-muted);font-size:13px;">준비물이 없어요. 위에서 추가해 보세요!</div>`;
+    return;
+  }
+  listEl.innerHTML = items.map(it => {
+    const done = localStorage.getItem("pack_chk_" + it.id) === "1";
+    const noteHtml = it.note ? `<div class="item-note">${escapeHtml(it.note)}</div>` : "";
+    return `<div class="pack-row ${done ? "done" : ""}">
+      <label class="pack-left">
+        <input type="checkbox" ${done ? "checked" : ""} onchange="togglePack('${it.id}')">
+        <div>
+          <div class="item-meta"><span class="tag">${escapeHtml(it.category)}</span></div>
+          <div class="pack-name">${escapeHtml(it.name)}</div>
+          ${noteHtml}
+        </div>
+      </label>
+      <div class="item-actions" style="margin-top:0;">
+        <button type="button" class="mini-btn" onclick="openPackEdit('${it.id}')">수정</button>
+        <button type="button" class="mini-btn del" onclick="deletePackItem('${it.id}')">삭제</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function toggleCheck(key) {
+  const next = localStorage.getItem("chk_" + key) === "1" ? "0" : "1";
+  localStorage.setItem("chk_" + key, next);
+  renderChecks();
+}
+
+function renderChecks() {
+  ["passport", "vjw", "hotel", "roaming", "insurance"].forEach(k => {
+    const done = localStorage.getItem("chk_" + k) === "1";
+    const row = document.getElementById("chk-row-" + k);
+    if (row) {
+      row.classList.toggle("done", done);
+      row.querySelector("input").checked = done;
+    }
+  });
+}
+
+function render() {
+  const rate = getRate();
+  document.getElementById("rate-input").value = rate;
+
+  const items = getAllItems();
+  let myTotalKrw = 0;
+  let sharedMyKrw = 0;
+  let sharedRawKrw = 0;
+  let personalKrw = 0;
+  const catRawSums = {};
+  const catMySums = {};
+  CATEGORIES.forEach(c => { catRawSums[c.key] = 0; catMySums[c.key] = 0; });
+
+  items.forEach(it => {
+    const raw = toKrw(it, rate);
+    const mine = myShareKrw(it, rate);
+    myTotalKrw += mine;
+    if (isSharedItem(it)) {
+      sharedMyKrw += mine;
+      sharedRawKrw += raw;
+    } else {
+      personalKrw += mine;
+    }
+    if (catRawSums[it.category] !== undefined) {
+      catRawSums[it.category] += raw;
+      catMySums[it.category] += mine;
+    }
+  });
+
+  document.getElementById("total-krw").textContent = myTotalKrw.toLocaleString() + "원";
+  document.getElementById("total-breakdown").textContent = `항공·숙소(1인) ${sharedMyKrw.toLocaleString()}원 + 개인 지출 ${personalKrw.toLocaleString()}원`;
+
+  const catBars = document.getElementById("cat-bars");
+  catBars.innerHTML = CATEGORIES.map(c => {
+    const sel = activeFilter === c.key ? "selected" : "";
+    if (c.key === "항공 · 숙소") {
+      return `<div class="cat-chip full ${sel}" onclick="setFilter('${c.key}')">
+        <span>${c.icon} 항공 · 숙소 <small style="opacity:0.8;">(2인 전체)</small></span>
+        <span><strong>${catRawSums[c.key].toLocaleString()}원</strong> <small style="opacity:0.85;">(1인 ${catMySums[c.key].toLocaleString()}원)</small></span>
+      </div>`;
+    }
+    return `<div class="cat-chip ${sel}" onclick="setFilter('${c.key}')">
+      <span>${c.icon} ${c.key}</span>
+      <strong>${catMySums[c.key].toLocaleString()}원</strong>
+    </div>`;
+  }).join("");
+
+  const filtered = activeFilter === "전체" ? items : items.filter(i => i.category === activeFilter);
+  document.getElementById("list-count").textContent = activeFilter === "전체" ? `전체 ${filtered.length}건` : `${activeFilter} ${filtered.length}건`;
+  document.getElementById("filter-reset").style.display = activeFilter === "전체" ? "none" : "inline";
+
+  const listEl = document.getElementById("item-list");
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div class="item-row" style="justify-content:center;color:var(--ink-muted);font-size:13px;">아직 등록된 내역이 없어요. 위에서 바로 추가해 보세요!</div>`;
+    return;
+  }
+
+  // Group by date
+  const groups = {};
+  filtered.forEach(it => {
+    const dKey = it.date || (it.fixed ? "사전 예약" : "기타");
+    if (!groups[dKey]) groups[dKey] = [];
+    groups[dKey].push(it);
+  });
+
+  const sortedDates = Object.keys(groups).sort((a, b) => {
+    if (a === "사전 예약") return -1;
+    if (b === "사전 예약") return 1;
+    if (a === "기타") return 1;
+    if (b === "기타") return -1;
+    return a.localeCompare(b);
+  });
+
+  function formatDateLabel(d) {
+    if (d === "사전 예약") return "📌 사전 예약 (항공·숙소)";
+    if (d === "기타") return "🗂️ 기타 지출";
+    const m = d.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return d;
+    const dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    const days = ["일", "월", "화", "수", "목", "금", "토"];
+    return `📅 ${Number(m[2])}/${Number(m[3])} (${days[dt.getDay()]})`;
+  }
+
+  listEl.innerHTML = sortedDates.map(dKey => {
+    const groupItems = groups[dKey].slice().sort((a, b) => (a.time || "").localeCompare(b.time || ""));
+    const groupSum = groupItems.reduce((acc, it) => acc + myShareKrw(it, rate), 0);
+    const rowsHtml = groupItems.map(it => {
+      const rawKrw = toKrw(it, rate);
+      const mineKrw = myShareKrw(it, rate);
+      const isShared = isSharedItem(it);
+      const mainAmt = isShared
+        ? `내 몫 ${mineKrw.toLocaleString()}원`
+        : (it.curr === "JPY" ? `¥${Number(it.amt).toLocaleString()}` : `${mineKrw.toLocaleString()}원`);
+      const subAmt = isShared
+        ? (it.curr === "JPY" ? `전체 ¥${Number(it.amt).toLocaleString()} (÷2)` : `전체 ${rawKrw.toLocaleString()}원 (÷2)`)
+        : (it.curr === "JPY" ? `약 ${mineKrw.toLocaleString()}원` : "");
+      const fixedTag = it.fixed ? `<span class="tag fixed">예약확정</span>` : "";
+      const splitTag = isShared ? `<span class="tag">2인 공동(÷2)</span>` : `<span class="tag">1인</span>`;
+      const timePlace = [it.time ? `🕒 ${it.time}` : "", it.place ? `📍 ${it.place}` : ""].filter(Boolean).join(" · ");
+      const timePlaceHtml = timePlace ? `<div class="receipt-place">${escapeHtml(timePlace)}</div>` : "";
+      const noteHtml = it.note ? `<div class="receipt-items">${escapeHtml(it.note)}</div>` : "";
+      const photo = localStorage.getItem("exp_photo_" + it.id);
+      const photoHtml = photo
+        ? `<div class="receipt-photo-wrap"><img class="receipt-thumb" src="${photo}" onclick="viewPhoto(this.src)" alt="사진"><button type="button" class="mini-btn del" onclick="removePhoto('${it.id}')">사진 삭제</button></div>`
+        : "";
+      return `<div class="item-row">
+        <div class="item-left">
+          <div class="item-meta">
+            <span class="tag">${escapeHtml(it.category)}</span>
+            ${splitTag}
+            ${fixedTag}
+          </div>
+          <div class="item-title">${escapeHtml(it.name)}</div>
+          ${timePlaceHtml}
+          ${noteHtml}
+          ${photoHtml}
+        </div>
+        <div class="item-right">
+          <div class="item-amt">${mainAmt}</div>
+          ${subAmt ? `<div class="item-sub-amt">${subAmt}</div>` : ""}
+          <div class="item-actions">
+            <button type="button" class="mini-btn" onclick="openPhotoPicker('${it.id}')">📷</button>
+            <button type="button" class="mini-btn" onclick="openEdit('${it.id}')">수정</button>
+            <button type="button" class="mini-btn del" onclick="deleteItem('${it.id}')">삭제</button>
+          </div>
+        </div>
+      </div>`;
+    }).join("");
+
+    return `<div class="date-group">
+      <div class="date-header">
+        <span>${escapeHtml(formatDateLabel(dKey))}</span>
+        <span class="sub">내 몫 ${groupSum.toLocaleString()}원</span>
+      </div>
+      <div class="item-list">${rowsHtml}</div>
+    </div>`;
+  }).join("");
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+
+document.getElementById("rate-input").addEventListener("change", (e) => {
+  const val = parseFloat(e.target.value);
+  if (Number.isFinite(val) && val > 0) {
+    localStorage.setItem("exp_rate", String(val));
+    render();
+  }
+});
+
+render();
+renderPack();
+renderChecks();
+</script>
+</body>
+</html>
